@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 36" width="1200" height="36" role="presentation">
+<style>@keyframes flow{to{stroke-dashoffset:-96}}.w{animation:flow 3s linear infinite}@media (prefers-reduced-motion:reduce){.w{animation:none}}</style>
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#B565D8"/><stop offset="1" stop-color="#5FA8D3"/></linearGradient></defs>
+<path class="w" d="M0 18 Q 24 6 48 18 Q 72 30 96 18 Q 120 6 144 18 Q 168 30 192 18 Q 216 6 240 18 Q 264 30 288 18 Q 312 6 336 18 Q 360 30 384 18 Q 408 6 432 18 Q 456 30 480 18 Q 504 6 528 18 Q 552 30 576 18 Q 600 6 624 18 Q 648 30 672 18 Q 696 6 720 18 Q 744 30 768 18 Q 792 6 816 18 Q 840 30 864 18 Q 888 6 912 18 Q 936 30 960 18 Q 984 6 1008 18 Q 1032 30 1056 18 Q 1080 6 1104 18 Q 1128 30 1152 18 Q 1176 6 1200 18" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-dasharray="40 8"/>
+</svg>
