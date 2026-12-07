@@ -24,14 +24,14 @@ I like AI that has to survive the real world: retrieval that cites its sources, 
 
 **what I'm into:** RAG · knowledge graphs · intelligent systems · data science · GenAI
 
-**off-screen:** sketching, Vedic astrology, and writing my blog since 2021.
+**off-screen:** sketching, cooking,sprituality, and writing blogs.
 
 <sub>building things. breaking things. learning things. repeat.</sub>
 
 </td>
 <td width="46%" valign="top" align="center">
 
-<img src="assets/now.svg" width="100%" alt="On my desk right now: building NeetiAi, researching deepfake detection, writing The Realistic Fantasy, sketching and Vedic astrology, far too many tabs open at 1 AM">
+<img src="assets/now.svg" width="100%" alt="On my desk right now: building NeetiAi, researching deepfake detection, writing The Realistic Fantasy, sketching and  astrology, far too many tabs open at 1 AM">
 
 </td>
 </tr>
