@@ -14,7 +14,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - uses: Platane/snk@v3
@@ -25,7 +25,20 @@ jobs:
             dist/github-contribution-grid-snake-light.svg?color_snake=#B565D8
 
       - name: Render profile streak
-        run: python3 assets/src/streak.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f query='
+            query {
+              user(login: "Bhoomified") {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { date contributionCount } }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/calendar.json"
+          python3 assets/src/streak.py < "$RUNNER_TEMP/calendar.json"
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output

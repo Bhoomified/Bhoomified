@@ -1,20 +1,9 @@
 """Render the most recent 365 days of the public GitHub calendar."""
 from datetime import date, timedelta, datetime, timezone
-from html.parser import HTMLParser
 from itertools import groupby
+import json
+import sys
 from pathlib import Path
-from urllib.request import urlopen
-
-
-class Calendar(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.days = {}
-
-    def handle_starttag(self, tag, attrs):
-        fields = dict(attrs)
-        if tag == "td" and "data-date" in fields and "data-level" in fields:
-            self.days[date.fromisoformat(fields["data-date"])] = int(fields["data-level"]) > 0
 
 
 def stats(days):
@@ -44,12 +33,12 @@ def render(days, end):
 
 
 if __name__ == "__main__":
-    calendar = Calendar()
-    with urlopen("https://github.com/users/Bhoomified/contributions", timeout=30) as response:
-        calendar.feed(response.read().decode())
-    end = max(calendar.days)
+    weeks = json.load(sys.stdin)["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
+    calendar = {date.fromisoformat(day["date"]): day["contributionCount"] > 0
+                for week in weeks for day in week["contributionDays"]}
+    end = max(calendar)
     if abs((datetime.now(timezone.utc).date() - end).days) > 1:
         raise ValueError("Stale GitHub calendar")
-    days = [calendar.days[end - timedelta(days=i)] for i in reversed(range(365))]
+    days = [calendar[end - timedelta(days=i)] for i in reversed(range(365))]
     Path("dist").mkdir(exist_ok=True)
     Path("dist/streak.svg").write_text(render(days, end))
