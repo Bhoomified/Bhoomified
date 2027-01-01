@@ -163,6 +163,18 @@ def doodle(slug):
 <path d="M96 190c-16 0-26-16-18-32 4 10 12 10 14 6 0-16 8-26 18-32-2 14 14 22 10 40-4 12-12 18-24 18z" fill="{C['butter']}" {D.replace('fill="none" ','')}/>
 <circle cx="240" cy="70" r="40" fill="{C['sky']}" {D.replace('fill="none" ','')}/><path d="M240 46v24l16 10" {D}/><path d="M180 196h120M180 140h20v14h30v14h40v14h30" {D}/>
 <text x="186" y="128" class="cv" font-size="19" fill="{INK}">12h 24h 48h 72h</text>"""
+    p["kubecast"] = f"""
+<g stroke="{INK}" stroke-width="4" stroke-linejoin="round">
+<path d="M20 180V40M20 180H300" fill="none"/>
+<path d="M40 174v-46h60v46m12 0V92h60v82m12 0V60h60v114" fill="{C['mint']}"/>
+<path d="M24 109Q60 46 105 80T200 40L230 24m-24-4 24 4-7 24" fill="none"/>
+<path d="M196 155a28 28 0 0 1 10-54 38 38 0 0 1 74 4 25 25 0 0 1 0 50Z" fill="{C['sky']}"/></g>"""
+    p["forecastrophe"] = f"""
+<g stroke="{INK}" stroke-width="4" stroke-linecap="round">
+<circle cx="99" cy="70" r="46" fill="{C['butter']}"/>
+<path d="M70 136a32 32 0 0 1 18-62 52 52 0 0 1 99-9 36 36 0 0 1 48 25 24 24 0 0 1 0 46Z" fill="{C['lav']}"/>
+<path d="M96 154l-14 26m54-26-22 42m62-42-14 26m54-26-22 42" stroke="{C['blue']}" stroke-width="10"/>
+<path d="M190 112h92q26 0 13-20t-23 0M47 54H15m40-22-15-14" fill="none"/></g>"""
     return p[slug]
 
 
@@ -180,10 +192,14 @@ PROJECTS = [
          stat=("0.83", "Recall@5", "single-verse"), tech=["BM25", "ChromaDB", "Gemini", "Ollama"]),
     dict(slug="mini-rdbms", name="Mini RDBMS", tint="sky", tag=["A database engine,", "from scratch"], pill="team project · systems",
          stat=("0", "deps", "stdlib only"), tech=["Python", "B+ trees", "WAL", "deadlock detection"]),
-    dict(slug="veritasai", name="VeritasAI", tint="lav", tag=["Deepfake detection,", "frame by frame"], pill="research in progress",
-         stat=("WIP", "research", "not trained yet"), tech=["PyTorch", "ResNeXt50", "LSTM", "Django"]),
+    dict(slug="veritasai", name="VeritasAI", tint="lav", tag=["Camera or generated?", "A portrait classifier"], pill="portrait pilot",
+         stat=("84.9%", "accuracy", "1,934 portraits"), tech=["PyTorch", "EfficientNet-B0", "Django"]),
     dict(slug="wildfire", name="Wildfire", tint="peach", tag=["Will the fire reach you?", "Survival analysis says…"], pill="WiDS Datathon '26 · team",
          stat=("0.969", "private", "leaderboard"), tech=["GBSA", "LightGBM", "calibration"]),
+    dict(slug="kubecast", name="KubeCast", tint="mint", tag=["Can we scale pods before", "the traffic spike hits?"], pill="predictive autoscaling",
+         stat=("25", "apps", "Azure 2019"), tech=["Kubernetes", "LightGBM", "Docker"]),
+    dict(slug="forecastrophe", name="Forecastrophe", tint="sky", tag=["What if the Bay of Bengal", "got a little warmer?"], pill="Yugaantar DevForge ’26 · team",
+         stat=("0.13s", "10 days", "on CPU"), tech=["Python", "weather modelling", "offline"]),
 ]
 
 
@@ -196,7 +212,7 @@ def card(p, i):
         chips += f'<g><rect x="{x}" y="358" width="{w:.0f}" height="38" rx="19" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/><text x="{x + w/2:.0f}" y="383" text-anchor="middle" class="nu" font-size="18" font-weight="800" fill="{INK}">{esc(t)}</text></g>'
         x += w + 10
     big, small, note = p["stat"]
-    rot = [-8, 7, -6, 9, -7, 6, -9, 8][i]
+    rot = [-8, 7, -6, 9, -7, 6, -9, 8][i % 8]
     return finish(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(p['name'])}: {esc(' '.join(p['tag']))}">
 <style>
 @keyframes bob{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(-6px)}}}}
@@ -209,7 +225,7 @@ def card(p, i):
 <rect x="4" y="4" width="{W-24}" height="{H-24}" rx="40" fill="{bg}" stroke="{INK}" stroke-width="3.5"/>
 <g><rect x="40" y="38" width="{measure('nu', p['pill'], 17, 800) + 32:.0f}" height="36" rx="18" fill="{PAPER}" stroke="{INK}" stroke-width="2.5"/>
 <text x="{40 + (measure('nu', p['pill'], 17, 800) + 32)/2:.0f}" y="62" text-anchor="middle" class="nu" font-size="17" font-weight="800" fill="{INK}">{esc(p['pill'])}</text></g>
-<text x="38" y="158" class="fr" font-size="{72 if len(p['name']) < 10 else 62}" font-weight="800" fill="{INK}">{esc(p['name'])}</text>
+<text x="38" y="158" class="fr" font-size="{50 if len(p['name']) > 12 else 72 if len(p['name']) < 10 else 62}" font-weight="800" fill="{INK}">{esc(p['name'])}</text>
 <text x="40" y="214" class="nu" font-size="25" font-weight="600" fill="{INK}">{esc(p['tag'][0])}</text>
 <text x="40" y="248" class="nu" font-size="25" font-weight="600" fill="{INK}">{esc(p['tag'][1])}</text>
 <g opacity=".75"><text x="40" y="318" class="cv" font-size="30" fill="{INK}">peek inside</text><path d="M172 309c14 2 28 0 42-4m0 0-10-6m10 6-8 9" fill="none" stroke="{INK}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
@@ -292,17 +308,17 @@ def banner(dark: bool):
 def now_card():
     W, H = 640, 470
     items = [
-        ("building", "NeetiAi, my money buddy", C["rose"]),
-        ("researching", "deepfake detection", C["lav"]),
+        ("building", "KubeCast & cloud systems", C["rose"]),
+        ("researching", "how to trace claims in papers", C["lav"]),
         ("writing", "The Realistic Fantasy (since 2021)", C["butter"]),
-        ("off-screen", "sketching & Vedic astrology", C["mint"]),
+        ("off-screen", "sketching, cooking & spirituality", C["mint"]),
         ("usually", "far too many tabs open at 1 AM", C["sky"]),
     ]
     rows = "".join(
         f'<g transform="translate(40 {120 + k*62})"><rect width="18" height="18" rx="9" y="-15" fill="{c}" stroke="{INK}" stroke-width="2.5"/><text x="32" y="0" class="cv" font-size="27" fill="#6F6479">{esc(a)}</text><text x="168" y="0" class="nu" font-size="21" font-weight="700" fill="{INK}">{esc(b)}</text></g>'
         for k, (a, b, c) in enumerate(items)
     )
-    return finish(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="On my desk right now: building NeetiAi, researching deepfake detection, writing my blog, sketching and Vedic astrology">
+    return finish(f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="On my desk right now: KubeCast, PaperTrace, blogging, sketching and cooking">
 <style>@keyframes wig{{0%,100%{{transform:rotate(-2deg)}}50%{{transform:rotate(1deg)}}}}.n{{animation:wig 6s ease-in-out infinite;transform-origin:320px 40px}}@media (prefers-reduced-motion:reduce){{.n{{animation:none}}}}</style>
 <g class="n"><rect x="18" y="26" width="{W-40}" height="{H-46}" rx="10" fill="{INK}"/><rect x="8" y="16" width="{W-40}" height="{H-46}" rx="10" fill="{BG['butter']}" stroke="{INK}" stroke-width="3"/>
 <rect x="{W/2-70}" y="2" width="120" height="30" rx="5" fill="{C['peach']}" opacity=".85" transform="rotate(-3 {W/2} 16)"/>
