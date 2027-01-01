@@ -17,6 +17,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Create writable output directory before Docker runs
+        run: mkdir -p dist
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
