@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 210" width="900" height="210" fill="#2D2438" text-anchor="middle" font-family="Verdana,sans-serif"><rect x="8" y="8" width="890" height="200" rx="36"/><rect x="2" y="2" width="890" height="200" rx="36" fill="#FFFDF8" stroke="#2D2438" stroke-width="3"/><g transform="translate(150 70)">
+<ellipse rx="63" ry="47" transform="rotate(-7)" fill="#FFB59A" stroke="#2D2438" stroke-width="3"/>
+<text y="16" font-size="48" font-family="Georgia,serif" font-weight="bold">1</text>
+<text y="80" font-size="22" font-weight="bold">current streak</text></g><g transform="translate(450 70)">
+<ellipse rx="63" ry="47" transform="rotate(-7)" fill="#C3B1FF" stroke="#2D2438" stroke-width="3"/>
+<text y="16" font-size="48" font-family="Georgia,serif" font-weight="bold">28</text>
+<text y="80" font-size="22" font-weight="bold">longest streak</text></g><g transform="translate(750 70)">
+<ellipse rx="63" ry="47" transform="rotate(-7)" fill="#8FDCB9" stroke="#2D2438" stroke-width="3"/>
+<text y="16" font-size="48" font-family="Georgia,serif" font-weight="bold">94</text>
+<text y="80" font-size="22" font-weight="bold">active days</text></g><text x="450" y="184" font-size="16">365 days on GitHub · through 02 Jan 2027</text></svg>
